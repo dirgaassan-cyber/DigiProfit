@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiProfit - Ekonomi Digital untuk Semua</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Manrope:wght@300;400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #00ff88;
+            --dark-green: #00cc6a;
+            --dark-bg: #0a0a0a;
+            --dark-card: #121212;
+            --light-text: #f8f9fa;
+            --gray-text: #adb5bd;
+        }
+        
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .numbers {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--primary-green) !important;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            margin-right: 10px;
+        }
+        
+        .bullish-chart {
+            width: 30px;
+            height: 20px;
+            position: relative;
+            margin-right: 8px;
+        }
+        
+        .bullish-line {
+            position: absolute;
+            bottom: 0;
+            width: 3px;
+            background-color: var(--primary-green);
+            border-radius: 2px;
+        }
+        
+        .bullish-line:nth-child(1) { left: 0; height: 8px; }
+        .bullish-line:nth-child(2) { left: 6px; height: 10px; }
+        .bullish-line:nth-child(3) { left: 12px; height: 12px; }
+        .bullish-line:nth-child(4) { left: 18px; height: 15px; }
+        .bullish-line:nth-child(5) { left: 24px; height: 18px; }
+        
+        .navbar-nav .nav-link {
+            color: var(--light-text) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: var(--primary-green) !important;
+        }
+        
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            margin-left: 15px;
+        }
+        
+        .search-input {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-text);
+            padding: 8px 15px;
+            border-radius: 20px;
+            width: 200px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary-green);
+            color: var(--light-text);
+            box-shadow: 0 0 0 0.25rem rgba(0, 255, 136, 0.25);
+            width: 250px;
+        }
+        
+        .search-btn {
+            background: transparent;
+            border: none;
+            color: var(--gray-text);
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(10, 10, 10, 0.8), rgba(10, 10, 10, 0.9)), 
+                        url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--primary-green), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--gray-text);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn-primary-custom {
+            background-color: var(--primary-green);
+            color: var(--dark-bg);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            background-color: var(--dark-green);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.2);
+        }
+        
+        /* Section Styling */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-green);
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        /* Cards */
+        .custom-card {
+            background-color: var(--dark-card);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .custom-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 255, 136, 0.1);
+            border-color: rgba(0, 255, 136, 0.2);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+        
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--light-text);
+        }
+        
+        .card-text {
+            color: var(--gray-text);
+        }
+        
+        /* AI Section */
+        .ai-feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+        
+        .ai-icon {
+            font-size: 1.5rem;
+            color: var(--primary-green);
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        
+        /* AI Marketing Cards */
+        .ai-marketing-card {
+            background-color: var(--dark-card);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .ai-marketing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.1);
+            border-color: rgba(0, 255, 136, 0.2);
+        }
+        
+        .ai-marketing-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+        
+        /* Slider */
+        .leader-card {
+            background-color: var(--dark-card);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .leader-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .leader-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            border: 3px solid var(--primary-green);
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            background-color: var(--dark-card);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+        
+        .form-control {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-text);
+            padding: 12px 15px;
+        }
+        
+        .form-control:focus {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary-green);
+            color: var(--light-text);
+            box-shadow: 0 0 0 0.25rem rgba(0, 255, 136, 0.25);
+        }
+        
+        .form-control.is-invalid {
+            border-color: #dc3545;
+        }
+        
+        .invalid-feedback {
+            display: none;
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        
+        .form-control.is-invalid ~ .invalid-feedback {
+            display: block;
+        }
+        
+        /* Loading Spinner */
+        .spinner-border {
+            width: 1.5rem;
+            height: 1.5rem;
+            border-width: 0.2em;
+        }
+        
+        /* Modal */
+        .modal-content {
+            background-color: var(--dark-card);
+            color: var(--light-text);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .modal-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .modal-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-close {
+            filter: invert(1);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #050505;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--primary-green);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+        
+        .footer-text {
+            color: var(--gray-text);
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: var(--gray-text);
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary-green);
+            color: var(--dark-bg);
+            transform: translateY(-3px);
+        }
+        
+        .footer-heading {
+            color: var(--light-text);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--gray-text);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-green);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 20px;
+            margin-top: 40px;
+            text-align: center;
+            color: var(--gray-text);
+        }
+        
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Toast Notification */
+        .toast {
+            background-color: var(--dark-card);
+            color: var(--light-text);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .toast-header {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--light-text);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-padding {
+                padding: 60px 0;
+            }
+            
+            .search-container {
+                margin-top: 15px;
+                margin-left: 0;
+                width: 100%;
+            }
+            
+            .search-input {
+                width: 100%;
+            }
+            
+            .search-input:focus {
+                width: 100%;
+            }
+        }
+
+        /* ===== FITUR BARU TANPA MENGUBAH DESAIN LAMA ===== */
+        
+        /* Progress Badge */
+        .progress-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary-green);
+            color: var(--dark-bg);
+            border-radius: 20px;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        /* Interactive Quiz */
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--light-text);
+        }
+        
+        .quiz-option:hover {
+            background: rgba(0, 255, 136, 0.1);
+            border-color: var(--primary-green);
+        }
+        
+        .quiz-option.selected {
+            background: rgba(0, 255, 136, 0.2);
+            border-color: var(--primary-green);
+        }
+        
+        /* Learning Path */
+        .learning-path {
+            position: relative;
+            padding: 2rem 0;
+        }
+        
+        .path-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .path-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-green);
+            color: var(--dark-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .path-content {
+            flex: 1;
+        }
+        
+        /* AI Assistant */
+        .ai-assistant {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .ai-assistant-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-green);
+            color: var(--dark-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .ai-assistant-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Achievement Badges */
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .badge-item {
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .badge-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-size: 1.5rem;
+            color: var(--primary-green);
+        }
+        
+        /* Interactive Calculator */
+        .calculator {
+            background: var(--dark-card);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .calc-result {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--primary-green);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            text-align: center;
+            color: var(--light-text);
+        }
+        
+        /* Community Forum Preview */
+        .forum-preview {
+            background: var(--dark-card);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .forum-post {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 0;
+        }
+        
+        .forum-post:last-child {
+            border-bottom: none;
+        }
+        
+        /* Resource Downloads */
+        .resource-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            margin: 0.5rem 0;
+            transition: all 0.3s ease;
+            color: var(--light-text);
+        }
+        
+        .resource-item:hover {
+            background: rgba(0, 255, 136, 0.1);
+        }
+        
+        .resource-icon {
+            margin-right: 1rem;
+            color: var(--primary-green);
+        }
+        
+        /* ===== STYLING ASISTEN AI ===== */
+        .ai-assistant-chat {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 500px;
+            background: var(--dark-card);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+        
+        .ai-assistant-chat.active {
+            display: flex;
+        }
+        
+        .ai-chat-header {
+            background: rgba(0, 255, 136, 0.1);
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .ai-chat-title {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .ai-chat-title i {
+            margin-right: 10px;
+            color: var(--primary-green);
+        }
+        
+        .ai-chat-close {
+            background: none;
+            border: none;
+            color: var(--gray-text);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .ai-chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .ai-message {
+            max-width: 80%;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            border-radius: 18px;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .ai-message.user {
+            align-self: flex-end;
+            background: var(--primary-green);
+            color: var(--dark-bg);
+            border-bottom-right-radius: 5px;
+        }
+        
+        .ai-message.bot {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light-text);
+            border-bottom-left-radius: 5px;
+        }
+        
+        .ai-typing {
+            display: none;
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light-text);
+            padding: 10px 15px;
+            border-radius: 18px;
+            border-bottom-left-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .ai-typing.active {
+            display: block;
+        }
+        
+        .ai-typing-dots {
+            display: inline-block;
+        }
+        
+        .ai-typing-dots span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gray-text);
+            margin: 0 2px;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        .ai-typing-dots span:nth-child(1) { animation-delay: 0s; }
+        .ai-typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .ai-typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+        
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-5px); }
+        }
+        
+        .ai-chat-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .ai-chat-input input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 10px 15px;
+            color: var(--light-text);
+            outline: none;
+        }
+        
+        .ai-chat-input input:focus {
+            border-color: var(--primary-green);
+        }
+        
+        .ai-chat-send {
+            background: var(--primary-green);
+            color: var(--dark-bg);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            margin-left: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .ai-quick-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .ai-quick-question {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            color: var(--primary-green);
+            border-radius: 15px;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .ai-quick-question:hover {
+            background: rgba(0, 255, 136, 0.2);
+        }
+        
+        /* Responsive */
+        @media (max-width: 576px) {
+            .ai-assistant-chat {
+                width: 300px;
+                height: 450px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <div class="logo-container">
+                    <div class="bullish-chart">
+                        <div class="bullish-line"></div>
+                        <div class="bullish-line"></div>
+                        <div class="bullish-line"></div>
+                        <div class="bullish-line"></div>
+                        <div class="bullish-line"></div>
+                    </div>
+                </div>
+                DigiProfit
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#learning">Belajar Hari Ini</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ai">Peran AI</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#materials">Materi Pembelajaran</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#mentor">Tanya MentorDigi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#leaders">Economics Leader</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#community">Komunitas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Kontak</a>
+                    </li>
+                </ul>
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Cari materi..." id="searchInput">
+                    <button class="search-btn" id="searchButton">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="hero-title fade-in">Masa Depan Ekonomi Dimulai di Sini</h1>
+                    <p class="hero-subtitle fade-in">Platform edukasi ekonomi digital terdepan untuk membantu Anda memahami dan menguasai keuangan modern, investasi digital, dan strategi pengelolaan uang di era teknologi.</p>
+                    <a href="#learning" class="btn btn-primary-custom fade-in">Mulai Belajar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Belajar Hari Ini Section -->
+    <section id="learning" class="section-padding">
+        <div class="container">
+            <h2 class="section-title fade-in">Belajar Apa Hari Ini</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="custom-card p-4 fade-in" data-bs-toggle="modal" data-bs-target="#materialModal" data-material="pengertian-dasar">
+                        <div class="progress-badge">Baru</div>
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4 class="card-title">Pengertian dan Dasar Ekonomi Digital</h4>
+                        <p class="card-text">Pelajari konsep dasar ekonomi digital, bagaimana teknologi mengubah lanskap ekonomi global, dan dampaknya terhadap bisnis dan konsumen.</p>
+                        <div class="mt-3">
+                            <small class="text-muted"><i class="fas fa-clock me-1"></i> 30 menit</small>
+                            <small class="text-muted ms-3"><i class="fas fa-user-graduate me-1"></i> Pemula</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="custom-card p-4 fade-in" data-bs-toggle="modal" data-bs-target="#materialModal" data-material="transformasi-digital">
+                        <div class="progress-badge">Populer</div>
+                        <div class="card-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h4 class="card-title">Transformasi Digital dalam Dunia Ekonomi</h4>
+                        <p class="card-text">Eksplorasi bagaimana digitalisasi mengubah cara kita bertransaksi, berinvestasi, dan mengelola keuangan pribadi maupun bisnis.</p>
+                        <div class="mt-3">
+                            <small class="text-muted"><i class="fas fa-clock me-1"></i> 45 menit</small>
+                            <small class="text-muted ms-3"><i class="fas fa-user-graduate me-1"></i> Menengah</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="custom-card p-4 fade-in" data-bs-toggle="modal" data-bs-target="#materialModal" data-material="manfaat-ekonomi-digital">
+                        <div class="card-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <h4 class="card-title">Manfaat Ekonomi Digital</h4>
+                        <p class="card-text">Temukan berbagai keuntungan ekonomi digital termasuk efisiensi, aksesibilitas, dan peluang baru untuk pertumbuhan finansial.</p>
+                        <div class="mt-3">
+                            <small class="text-muted"><i class="fas fa-clock me-1"></i> 25 menit</small>
+                            <small class="text-muted ms-3"><i class="fas fa-user-graduate me-1"></i> Pemula</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Learning Path -->
+            <div class="learning-path fade-in">
+                <h3 class="text-center mb-4">Jalur Pembelajaran Anda</h3>
+                <div class="path-item">
+                    <div class="path-number">1</div>
+                    <div class="path-content">
+                        <h5>Fundamental Ekonomi Digital</h5>
+                        <p class="text-muted mb-0">Pahami dasar-dasar ekonomi digital dan konsep pentingnya</p>
+                    </div>
+                </div>
+                <div class="path-item">
+                    <div class="path-number">2</div>
+                    <div class="path-content">
+                        <h5>Teknologi Finansial</h5>
+                        <p class="text-muted mb-0">Pelajari tentang fintech, blockchain, dan cryptocurrency</p>
+                    </div>
+                </div>
+                <div class="path-item">
+                    <div class="path-number">3</div>
+                    <div class="path-content">
+                        <h5>Strategi Investasi Digital</h5>
+                        <p class="text-muted mb-0">Kuasai teknik investasi di era digital</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Peran AI Section -->
+    <section id="ai" class="section-padding bg-dark">
+        <div class="container">
+            <h2 class="section-title fade-in">Peran AI dalam Ekonomi Digital</h2>
+            
+            <!-- AI dalam Marketing Section -->
+            <div class="row mb-5">
+                <div class="col-md-4 mb-4">
+                    <div class="ai-marketing-card fade-in">
+                        <div class="ai-marketing-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h5 class="card-title">Analisis Pelanggan</h5>
+                        <p class="card-text">AI membantu menganalisis perilaku konsumen untuk personalisasi pengalaman belanja dan meningkatkan konversi penjualan.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="ai-marketing-card fade-in">
+                        <div class="ai-marketing-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h5 class="card-title">Analisis Pasar</h5>
+                        <p class="card-text">Teknologi AI memprediksi tren pasar, mengidentifikasi peluang bisnis, dan membantu pengambilan keputusan strategis.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="ai-marketing-card fade-in">
+                        <div class="ai-marketing-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <h5 class="card-title">Analisis Saham & Crypto</h5>
+                        <p class="card-text">Algoritma AI menganalisis data historis dan real-time untuk prediksi pergerakan harga aset digital dan tradisional.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Interactive Quiz -->
+            <div class="calculator fade-in">
+                <h4 class="text-center mb-4">Kuis Cepat: Pengetahuan AI</h4>
+                <div id="quizQuestion">
+                    <p class="mb-3">Apa peran utama AI dalam ekonomi digital?</p>
+                    <div class="quiz-option" data-correct="true">
+                        Menganalisis data besar untuk pengambilan keputusan
+                    </div>
+                    <div class="quiz-option">
+                        Menggantikan semua pekerjaan manusia
+                    </div>
+                    <div class="quiz-option">
+                        Membuat mata uang digital baru
+                    </div>
+                    <div class="quiz-option">
+                        Mengontrol pasar saham
+                    </div>
+                </div>
+                <button class="btn btn-primary-custom mt-3" onclick="checkAnswer()">Periksa Jawaban</button>
+                <div id="quizResult" class="calc-result" style="display: none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Materi Pembelajaran Section -->
+    <section id="materials" class="section-padding">
+        <div class="container">
+            <h2 class="section-title fade-in">Materi Pembelajaran</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="custom-card p-4 text-center fade-in" data-bs-toggle="modal" data-bs-target="#materialModal" data-material="dasar-ekonomi-digital">
+                        <div class="card-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h5 class="card-title">Dasar-dasar Ekonomi Digital</h5>
+                        <p class="card-text">Konsep fundamental, terminologi, dan prinsip ekonomi digital untuk pemula.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="custom-card p-4 text-center fade-in" data-bs-toggle="modal" data-bs-target="#materialModal" data-material="digital-payment">
+                        <div class="card-icon">
+                            <i class="fas fa-money-check-alt"></i>
+                        </div>
+                        <h5 class="card-title">Digital Payment & Keuangan Modern</h5>
+                        <p class="card-text">Sistem pembayaran digital, e-wallet, dan manajemen keuangan berbasis teknologi.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="custom-card p-4 text-center fade-in" data-bs-toggle="modal" data-bs-target="#materialModal" data-material="financial-technology">
+                        <div class="card-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h5 class="card-title">Financial Technology</h5>
+                        <p class="card-text">Investasi digital, regulasi, dan keamanan fintech di Indonesia dan global.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="custom-card p-4 text-center fade-in" data-bs-toggle="modal" data-bs-target="#materialModal" data-material="cyber-security">
+                        <div class="card-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h5 class="card-title">Cyber Security</h5>
+                        <p class="card-text">Melindungi aset digital dan informasi finansial dari ancaman siber.</p>
+                    </div>
+                </div>
+                <!-- Materi Baru -->
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="custom-card p-4 text-center fade-in" data-bs-toggle="modal" data-bs-target="#materialModal" data-material="blockchain-crypto">
+                        <div class="progress-badge">Trending</div>
+                        <div class="card-icon">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <h5 class="card-title">Blockchain & Cryptocurrency</h5>
+                        <p class="card-text">Teknologi blockchain, Bitcoin, Ethereum, dan aset crypto lainnya.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="custom-card p-4 text-center fade-in" data-bs-toggle="modal" data-bs-target="#materialModal" data-material="investasi-digital">
+                        <div class="progress-badge">Hot</div>
+                        <div class="card-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h5 class="card-title">Strategi Investasi Digital</h5>
+                        <p class="card-text">Teknik analisis, portfolio management, dan risk management di era digital.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="custom-card p-4 text-center fade-in" data-bs-toggle="modal" data-bs-target="#materialModal" data-material="e-commerce">
+                        <div class="card-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h5 class="card-title">E-Commerce & Marketplace</h5>
+                        <p class="card-text">Bisnis online, dropshipping, affiliate marketing, dan platform digital.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="custom-card p-4 text-center fade-in" data-bs-toggle="modal" data-bs-target="#materialModal" data-material="big-data">
+                        <div class="progress-badge">Advanced</div>
+                        <div class="card-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h5 class="card-title">Big Data & Analytics</h5>
+                        <p class="card-text">Analisis data besar untuk pengambilan keputusan bisnis yang tepat.</p>
+                    </div>
+                </div>
+                <!-- Materi Tambahan -->
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="custom-card p-4 text-center fade-in" data-bs-toggle="modal" data-bs-target="#materialModal" data-material="digital-marketing">
+                        <div class="card-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h5 class="card-title">Digital Marketing</h5>
+                        <p class="card-text">Strategi pemasaran digital, SEO, social media, dan content marketing.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="custom-card p-4 text-center fade-in" data-bs-toggle="modal" data-bs-target="#materialModal" data-material="regulasi-digital">
+                        <div class="card-icon">
+                            <i class="fas fa-gavel"></i>
+                        </div>
+                        <h5 class="card-title">Regulasi Ekonomi Digital</h5>
+                        <p class="card-text">Hukum dan regulasi terkait ekonomi digital di Indonesia dan global.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="custom-card p-4 text-center fade-in" data-bs-toggle="modal" data-bs-target="#materialModal" data-material="startup-digital">
+                        <div class="progress-badge">New</div>
+                        <div class="card-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h5 class="card-title">Startup & Bisnis Digital</h5>
+                        <p class="card-text">Membangun dan mengembangkan startup di era ekonomi digital.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="custom-card p-4 text-center fade-in" data-bs-toggle="modal" data-bs-target="#materialModal" data-material="metaverse-web3">
+                        <div class="progress-badge">Future</div>
+                        <div class="card-icon">
+                            <i class="fas fa-vr-cardboard"></i>
+                        </div>
+                        <h5 class="card-title">Metaverse & Web 3.0</h5>
+                        <p class="card-text">Ekonomi virtual, NFT, dan peluang bisnis di era Web 3.0.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Achievement Badges -->
+            <div class="fade-in">
+                <h3 class="text-center mb-4">Pencapaian Pembelajaran</h3>
+                <div class="badge-grid">
+                    <div class="badge-item">
+                        <div class="badge-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <small>Pemula Fintech</small>
+                    </div>
+                    <div class="badge-item">
+                        <div class="badge-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <small>Analis Crypto</small>
+                    </div>
+                    <div class="badge-item">
+                        <div class="badge-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <small>Ahli Keamanan</small>
+                    </div>
+                    <div class="badge-item">
+                        <div class="badge-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <small>Master AI</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tanya MentorDigi Section -->
+    <section id="mentor" class="section-padding bg-dark">
+        <div class="container">
+            <h2 class="section-title fade-in">Tanya MentorDigi</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="calculator fade-in">
+                        <h4 class="text-center mb-4">Asisten AI MentorDigi</h4>
+                        <p class="text-center text-muted mb-4">Dapatkan bantuan instan dari asisten AI kami untuk semua pertanyaan seputar ekonomi digital</p>
+                        
+                        <div class="ai-quick-questions justify-content-center">
+                            <div class="ai-quick-question" data-question="Apa itu ekonomi digital?">📱 Ekonomi Digital</div>
+                            <div class="ai-quick-question" data-question="Bagaimana cara memulai investasi crypto?">₿ Investasi Crypto</div>
+                            <div class="ai-quick-question" data-question="Apa keuntungan fintech?">💳 Keuntungan Fintech</div>
+                            <div class="ai-quick-question" data-question="Rekomendasi belajar ekonomi digital untuk pemula">🎓 Belajar Pemula</div>
+                            <div class="ai-quick-question" data-question="Apa perbedaan saham dan crypto?">📊 Saham vs Crypto</div>
+                            <div class="ai-quick-question" data-question="Bagaimana cara aman berinvestasi online?">🛡️ Investasi Aman</div>
+                            <div class="ai-quick-question" data-question="Apa itu blockchain dan bagaimana cara kerjanya?">⛓️ Blockchain</div>
+                            <div class="ai-quick-question" data-question="Tips mengelola keuangan digital">💰 Kelola Keuangan</div>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <p class="text-muted">Klik tombol asisten AI di pojok kanan bawah untuk memulai percakapan!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section Baru -->
+    <section id="community" class="section-padding">
+        <div class="container">
+            <h2 class="section-title fade-in">Komunitas DigiProfit</h2>
+            
+            <div class="forum-preview fade-in">
+                <h4 class="mb-4">Diskusi Terbaru</h4>
+                
+                <div class="forum-post">
+                    <h5>Bagaimana memulai investasi crypto untuk pemula?</h5>
+                    <p class="text-muted">Dibuat oleh Ahmad • 2 jam yang lalu • 15 komentar</p>
+                </div>
+                
+                <div class="forum-post">
+                    <h5>Prediksi pasar saham teknologi 2024</h5>
+                    <p class="text-muted">Dibuat oleh Sari • 5 jam yang lalu • 22 komentar</p>
+                </div>
+                
+                <div class="forum-post">
+                    <h5>Tips mengamankan aset digital dari serangan siber</h5>
+                    <p class="text-muted">Dibuat oleh Rizki • 1 hari yang lalu • 8 komentar</p>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#communityModal">
+                        Lihat Semua Diskusi
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Resource Downloads -->
+            <div class="fade-in">
+                <h4 class="text-center mb-4">Download Materi</h4>
+                <div class="resource-item">
+                    <div class="resource-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1">Panduan Lengkap Investasi Crypto</h6>
+                        <small class="text-muted">PDF • 2.5 MB</small>
+                    </div>
+                    <button class="btn btn-sm btn-primary-custom">Download</button>
+                </div>
+                
+                <div class="resource-item">
+                    <div class="resource-icon">
+                        <i class="fas fa-file-excel"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1">Template Analisis Portofolio</h6>
+                        <small class="text-muted">Excel • 1.2 MB</small>
+                    </div>
+                    <button class="btn btn-sm btn-primary-custom">Download</button>
+                </div>
+                
+                <div class="resource-item">
+                    <div class="resource-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1">Glosarium Istilah Ekonomi Digital</h6>
+                        <small class="text-muted">PDF • 850 KB</small>
+                    </div>
+                    <button class="btn btn-sm btn-primary-custom">Download</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Economics Leader Section -->
+    <section id="leaders" class="section-padding bg-dark">
+        <div class="container">
+            <h2 class="section-title fade-in">Economics Leader Today</h2>
+            <div class="row">
+                <div class="col-12">
+                    <div id="leaderCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <!-- Slide 1 -->
+                            <div class="carousel-item active">
+                                <div class="row justify-content-center">
+                                    <div class="col-md-6 mb-4">
+                                        <div class="leader-card">
+                                            <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/Purbaya_Yudhi_Sadewa%2C_Menteri_Keuangan_%282025%29.jpg" alt="Purbaya Yudhi Sadewa" class="leader-img">
+                                            <h5>Purbaya Yudhi Sadewa</h5>
+                                            <p class="card-text">Menteri Keuangan Indonesia</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <div class="leader-card">
+                                            <img src="https://upload.wikimedia.org/wikipedia/commons/4/45/Perry_Warjiyo%2C_Governor_of_Bank_Indonesia.jpg" alt="Perry Warjiyo" class="leader-img">
+                                            <h5>Perry Warjiyo</h5>
+                                            <p class="card-text">Gubernur Bank Indonesia</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="carousel-item">
+                                <div class="row justify-content-center">
+                                    <div class="col-md-6 mb-4">
+                                        <div class="leader-card">
+                                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Elon_Musk_Royal_Society_crop.jpg/960px-Elon_Musk_Royal_Society_crop.jpg" alt="Elon Musk" class="leader-img">
+                                            <h5>Elon Musk</h5>
+                                            <p class="card-text">CEO Tesla & SpaceX</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <div class="leader-card">
+                                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Bust_of_Satoshi_Nakamoto_in_Budapest.jpg/960px-Bust_of_Satoshi_Nakamoto_in_Budapest.jpg" alt="Satoshi Nakamoto" class="leader-img">
+                                            <h5>Satoshi Nakamoto</h5>
+                                            <p class="card-text">Penulis White Paper Bitcoin</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#leaderCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#leaderCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Investment Calculator -->
+            <div class="calculator fade-in mt-5">
+                <h4 class="text-center mb-4">Kalkulator Investasi</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Jumlah Investasi Awal (Rp)</label>
+                            <input type="number" class="form-control" id="initialInvestment" value="5000000">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Investasi Bulanan (Rp)</label>
+                            <input type="number" class="form-control" id="monthlyInvestment" value="500000">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Periode (Tahun)</label>
+                            <input type="number" class="form-control" id="investmentPeriod" value="10">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Return Tahunan (%)</label>
+                            <input type="number" class="form-control" id="annualReturn" value="12">
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary-custom w-100" onclick="calculateInvestment()">Hitung</button>
+                <div id="investmentResult" class="calc-result" style="display: none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <h2 class="section-title fade-in">Hubungi Kami</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="contact-form fade-in">
+                        <form id="contactForm" novalidate>
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Nama Lengkap</label>
+                                <input type="text" class="form-control" id="name" placeholder="Masukkan nama lengkap Anda" required>
+                                <div class="invalid-feedback">
+                                    Harap masukkan nama lengkap Anda.
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Alamat Email</label>
+                                <input type="email" class="form-control" id="email" placeholder="nama@contoh.com" required>
+                                <div class="invalid-feedback">
+                                    Harap masukkan alamat email yang valid.
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Pesan</label>
+                                <textarea class="form-control" id="message" rows="5" placeholder="Tulis pesan Anda di sini..." required></textarea>
+                                <div class="invalid-feedback">
+                                    Harap tulis pesan Anda.
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary-custom w-100" id="submitButton">
+                                <span class="submit-text">Kirim Pesan</span>
+                                <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <a href="#" class="footer-logo">
+                        <div class="logo-container d-inline-flex align-items-center">
+                            <div class="bullish-chart">
+                                <div class="bullish-line"></div>
+                                <div class="bullish-line"></div>
+                                <div class="bullish-line"></div>
+                                <div class="bullish-line"></div>
+                                <div class="bullish-line"></div>
+                            </div>
+                        </div>
+                        DigiProfit
+                    </a>
+                    <p class="footer-text">Platform edukasi ekonomi digital terdepan untuk membantu Anda memahami dan menguasai keuangan modern.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-heading">Menu</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#learning">Belajar Hari Ini</a></li>
+                        <li><a href="#ai">Peran AI</a></li>
+                        <li><a href="#materials">Materi Pembelajaran</a></li>
+                        <li><a href="#mentor">Tanya MentorDigi</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-heading">Sumber Belajar</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#">Artikel Edukasi</a></li>
+                        <li><a href="#">Infografis</a></li>
+                        <li><a href="#">Kamus Istilah</a></li>
+                        <li><a href="#">Latihan Soal</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="footer-heading">Berlangganan Newsletter</h5>
+                    <p class="footer-text">Dapatkan update terbaru tentang ekonomi digital langsung ke email Anda.</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Alamat email Anda">
+                        <button class="btn btn-primary-custom" type="button">Berlangganan</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 DigiProfit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Assistant -->
+    <div class="ai-assistant">
+        <div class="ai-assistant-btn" id="aiAssistantBtn">
+            <i class="fas fa-robot"></i>
+        </div>
+        <div class="ai-assistant-chat" id="aiAssistantChat">
+            <div class="ai-chat-header">
+                <div class="ai-chat-title">
+                    <i class="fas fa-robot"></i>
+                    MentorDigi AI
+                </div>
+                <button class="ai-chat-close" id="aiChatClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="ai-chat-messages" id="aiChatMessages">
+                <div class="ai-message bot">
+                    Halo! Saya MentorDigi AI. Saya siap membantu Anda memahami ekonomi digital, investasi, fintech, dan topik terkait. Pilih pertanyaan di bawah atau ketik pertanyaan Anda!
+                </div>
+                <div class="ai-quick-questions">
+                    <div class="ai-quick-question" data-question="Apa itu ekonomi digital?">📱 Ekonomi Digital</div>
+                    <div class="ai-quick-question" data-question="Bagaimana cara memulai investasi crypto?">₿ Investasi Crypto</div>
+                    <div class="ai-quick-question" data-question="Apa keuntungan fintech?">💳 Keuntungan Fintech</div>
+                    <div class="ai-quick-question" data-question="Rekomendasi belajar ekonomi digital untuk pemula">🎓 Belajar Pemula</div>
+                    <div class="ai-quick-question" data-question="Apa perbedaan saham dan crypto?">📊 Saham vs Crypto</div>
+                    <div class="ai-quick-question" data-question="Bagaimana cara aman berinvestasi online?">🛡️ Investasi Aman</div>
+                    <div class="ai-quick-question" data-question="Apa itu blockchain dan bagaimana cara kerjanya?">⛓️ Blockchain</div>
+                    <div class="ai-quick-question" data-question="Tips mengelola keuangan digital">💰 Kelola Keuangan</div>
+                    <div class="ai-quick-question" data-question="Bagaimana memilih platform investasi yang tepat?">🏢 Platform Investasi</div>
+                    <div class="ai-quick-question" data-question="Apa itu NFT dan bagaimana investasinya?">🖼️ NFT</div>
+                    <div class="ai-quick-question" data-question="Bagaimana prediksi ekonomi digital 2024?">🔮 Prediksi 2024</div>
+                    <div class="ai-quick-question" data-question="Apa saja jenis investasi digital yang populer?">📈 Jenis Investasi</div>
+                </div>
+            </div>
+            <div class="ai-typing" id="aiTyping">
+                <div class="ai-typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <div class="ai-chat-input">
+                <input type="text" id="aiChatInput" placeholder="Ketik pertanyaan Anda...">
+                <button class="ai-chat-send" id="aiChatSend">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk Community -->
+    <div class="modal fade" id="communityModal" tabindex="-1" aria-labelledby="communityModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="communityModalLabel">Forum Komunitas DigiProfit</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Fitur komunitas lengkap akan segera hadir! Bergabunglah dengan ribuan pelajar lainnya untuk berdiskusi tentang ekonomi digital.</p>
+                    <div class="text-center">
+                        <button class="btn btn-primary-custom">Bergabung dengan Komunitas</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Material Detail Modal -->
+    <div class="modal fade" id="materialModal" tabindex="-1" aria-labelledby="materialModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="materialModalLabel">Detail Materi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="materialModalBody">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <button type="button" class="btn btn-primary-custom">Mulai Belajar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="successToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="fas fa-check-circle text-success me-2"></i>
+                <strong class="me-auto">Sukses</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">
+                Pesan Anda telah berhasil dikirim!
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS dengan Asisten AI yang Diperbaiki -->
+    <script>
+        // Konfigurasi API ChatGPT
+        const CHATGPT_API_KEY = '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';
+        const CHATGPT_API_URL = 'https://api.openai.com/v1/chat/completions';
+
+        // Data material yang diperluas
+        const materialData = {
+            'pengertian-dasar': {
+                title: 'Pengertian dan Dasar Ekonomi Digital',
+                content: `
+                    <p>Ekonomi digital adalah sistem ekonomi yang berbasis pada teknologi digital dan internet. Ini mencakup berbagai aktivitas ekonomi yang dilakukan secara online, termasuk e-commerce, fintech, dan platform digital lainnya.</p>
+                    <h6>Konsep Utama:</h6>
+                    <ul>
+                        <li>Digitalisasi proses bisnis</li>
+                        <li>Platform ekonomi berbasis internet</li>
+                        <li>Data sebagai aset berharga</li>
+                        <li>Ekonomi berbagi (sharing economy)</li>
+                    </ul>
+                `
+            },
+            'transformasi-digital': {
+                title: 'Transformasi Digital dalam Dunia Ekonomi',
+                content: `
+                    <p>Transformasi digital mengubah cara bisnis beroperasi dan berinteraksi dengan pelanggan. Proses ini tidak hanya tentang mengadopsi teknologi baru, tetapi juga mengubah model bisnis dan budaya organisasi.</p>
+                    <h6>Area Transformasi:</h6>
+                    <ul>
+                        <li>Operasional dan proses bisnis</li>
+                        <li>Pengalaman pelanggan</li>
+                        <li>Model bisnis dan pendapatan</li>
+                    </ul>
+                `
+            },
+            'manfaat-ekonomi-digital': {
+                title: 'Manfaat Ekonomi Digital',
+                content: `
+                    <p>Ekonomi digital menawarkan berbagai manfaat bagi bisnis, konsumen, dan masyarakat secara keseluruhan. Manfaat ini mencakup peningkatan efisiensi, aksesibilitas, dan peluang baru untuk pertumbuhan.</p>
+                    <h6>Manfaat bagi Bisnis:</h6>
+                    <ul>
+                        <li>Jangkauan pasar global</li>
+                        <li>Biaya operasional yang lebih rendah</li>
+                        <li>Data untuk pengambilan keputusan yang lebih baik</li>
+                    </ul>
+                `
+            },
+            'dasar-ekonomi-digital': {
+                title: 'Dasar-dasar Ekonomi Digital',
+                content: `
+                    <p>Pemahaman dasar tentang ekonomi digital penting untuk mengikuti perkembangan zaman. Materi ini mencakup terminologi, konsep, dan prinsip dasar yang perlu dipahami.</p>
+                    <h6>Topik Pembahasan:</h6>
+                    <ul>
+                        <li>Sejarah dan evolusi ekonomi digital</li>
+                        <li>Konsep platform ekonomi</li>
+                        <li>Model bisnis digital</li>
+                    </ul>
+                `
+            },
+            'digital-payment': {
+                title: 'Digital Payment & Keuangan Modern',
+                content: `
+                    <p>Sistem pembayaran digital telah mengubah cara kita bertransaksi. Materi ini membahas berbagai bentuk pembayaran digital, e-wallet, dan manajemen keuangan berbasis teknologi.</p>
+                    <h6>Jenis Pembayaran Digital:</h6>
+                    <ul>
+                        <li>E-wallet dan dompet digital</li>
+                        <li>Mobile banking</li>
+                        <li>Pembayaran QR code</li>
+                        <li>Internet banking</li>
+                    </ul>
+                `
+            },
+            'financial-technology': {
+                title: 'Financial Technology',
+                content: `
+                    <p>Fintech telah merevolusi industri keuangan dengan inovasi teknologi. Materi ini membahas berbagai aspek fintech, termasuk investasi digital, regulasi, dan keamanan.</p>
+                    <h6>Area Fintech:</h6>
+                    <ul>
+                        <li>Pembayaran dan transfer</li>
+                        <li>Pinjaman dan pendanaan</li>
+                        <li>Manajemen kekayaan</li>
+                        <li>Asuransi digital</li>
+                    </ul>
+                `
+            },
+            'cyber-security': {
+                title: 'Cyber Security',
+                content: `
+                    <p>Keamanan siber menjadi semakin penting dalam ekonomi digital. Materi ini membahas cara melindungi aset digital dan informasi finansial dari ancaman siber.</p>
+                    <h6>Ancaman Keamanan:</h6>
+                    <ul>
+                        <li>Phishing dan social engineering</li>
+                        <li>Malware dan ransomware</li>
+                        <li>Serangan DDoS</li>
+                        <li>Pencurian identitas digital</li>
+                    </ul>
+                `
+            },
+            'blockchain-crypto': {
+                title: 'Blockchain & Cryptocurrency',
+                content: `
+                    <p>Blockchain adalah teknologi revolusioner yang mendasari cryptocurrency dan berbagai aplikasi terdesentralisasi.</p>
+                    <h6>Topik Pembahasan:</h6>
+                    <ul>
+                        <li>Konsep dasar blockchain</li>
+                        <li>Bitcoin dan cryptocurrency utama</li>
+                        <li>Smart contracts dan Ethereum</li>
+                        <li>DeFi (Decentralized Finance)</li>
+                        <li>Mining dan staking</li>
+                    </ul>
+                `
+            },
+            'investasi-digital': {
+                title: 'Strategi Investasi Digital',
+                content: `
+                    <p>Pelajari berbagai strategi investasi di era digital untuk memaksimalkan return dan meminimalkan risiko.</p>
+                    <h6>Strategi yang Dibahas:</h6>
+                    <ul>
+                        <li>Analisis teknikal dan fundamental</li>
+                        <li>Diversifikasi portofolio digital</li>
+                        <li>Risk management</li>
+                        <li>Automated trading</li>
+                        <li>Investasi jangka panjang vs trading</li>
+                    </ul>
+                `
+            },
+            'e-commerce': {
+                title: 'E-Commerce & Marketplace',
+                content: `
+                    <p>E-commerce telah mengubah cara berbelanja dan berbisnis. Pelajari strategi sukses di dunia digital.</p>
+                    <h6>Topik Pembahasan:</h6>
+                    <ul>
+                        <li>Platform e-commerce populer</li>
+                        <li>Strategi dropshipping</li>
+                        <li>Affiliate marketing</li>
+                        <li>Digital marketing untuk e-commerce</li>
+                        <li>Logistik dan fulfillment</li>
+                    </ul>
+                `
+            },
+            'big-data': {
+                title: 'Big Data & Analytics',
+                content: `
+                    <p>Data menjadi aset berharga di era digital. Pelajari cara mengumpulkan, menganalisis, dan memanfaatkan data.</p>
+                    <h6>Konsep Utama:</h6>
+                    <ul>
+                        <li>Konsep big data dan analytics</li>
+                        <li>Tools analisis data</li>
+                        <li>Data visualization</li>
+                        <li>Predictive analytics</li>
+                        <li>Data-driven decision making</li>
+                    </ul>
+                `
+            },
+            'digital-marketing': {
+                title: 'Digital Marketing',
+                content: `
+                    <p>Pemasaran digital adalah kunci sukses bisnis di era modern. Kuasai berbagai strategi digital marketing.</p>
+                    <h6>Strategi Digital Marketing:</h6>
+                    <ul>
+                        <li>SEO (Search Engine Optimization)</li>
+                        <li>Social media marketing</li>
+                        <li>Content marketing</li>
+                        <li>Email marketing</li>
+                        <li>PPC advertising</li>
+                    </ul>
+                `
+            },
+            'regulasi-digital': {
+                title: 'Regulasi Ekonomi Digital',
+                content: `
+                    <p>Pahami regulasi dan hukum yang mengatur ekonomi digital di Indonesia dan global.</p>
+                    <h6>Topik Regulasi:</h6>
+                    <ul>
+                        <li>UU Perlindungan Data Pribadi</li>
+                        <li>Regulasi fintech dan cryptocurrency</li>
+                        <li>Hukum e-commerce</li>
+                        <li>Perpajakan digital</li>
+                        <li>Kebijakan Bank Indonesia</li>
+                    </ul>
+                `
+            },
+            'startup-digital': {
+                title: 'Startup & Bisnis Digital',
+                content: `
+                    <p>Pelajari cara membangun dan mengembangkan startup digital yang sukses.</p>
+                    <h6>Langkah Membangun Startup:</h6>
+                    <ul>
+                        <li>Ideasi dan validasi ide</li>
+                        <li>Business model canvas</li>
+                        <li>Funding dan investor</li>
+                        <li>Growth hacking</li>
+                        <li>Scaling business</li>
+                    </ul>
+                `
+            },
+            'metaverse-web3': {
+                title: 'Metaverse & Web 3.0',
+                content: `
+                    <p>Jelajahi masa depan internet dengan Metaverse dan Web 3.0.</p>
+                    <h6>Konsep Masa Depan:</h6>
+                    <ul>
+                        <li>Konsep Metaverse</li>
+                        <li>NFT dan digital assets</li>
+                        <li>Decentralized applications</li>
+                        <li>Virtual economies</li>
+                        <li>Peluang bisnis di Web 3.0</li>
+                    </ul>
+                `
+            }
+        };
+
+        // Fungsi untuk berinteraksi dengan ChatGPT
+        async function getChatGPTResponse(userMessage) {
+            try {
+                const response = await fetch(CHATGPT_API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${CHATGPT_API_KEY}`
+                    },
+                    body: JSON.stringify({
+                        model: 'gpt-3.5-turbo',
+                        messages: [
+                            {
+                                role: 'system',
+                                content: `Anda adalah asisten AI untuk platform DigiProfit, platform edukasi ekonomi digital. 
+                                Tugas Anda adalah membantu pengguna memahami konsep ekonomi digital, investasi, fintech, dan topik terkait.
+                                Berikan jawaban yang informatif, mudah dipahami, dan relevan dengan konteks ekonomi digital.
+                                Jika pertanyaan di luar topik ini, arahkan kembali ke topik ekonomi digital atau beri tahu bahwa Anda hanya bisa membantu dalam topik tersebut.
+                                Gunakan bahasa Indonesia yang baik dan mudah dipahami.
+                                Berikan jawaban yang praktis dan dapat diterapkan.`
+                            },
+                            {
+                                role: 'user',
+                                content: userMessage
+                            }
+                        ],
+                        max_tokens: 500,
+                        temperature: 0.7
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Gagal mendapatkan respons dari ChatGPT');
+                }
+                
+                const data = await response.json();
+                return data.choices[0].message.content;
+            } catch (error) {
+                console.error('Error:', error);
+                // Fallback ke respons simulasi
+                return simulateAIResponse(userMessage);
+            }
+        }
+
+        // Fungsi simulasi respons AI untuk fallback
+        function simulateAIResponse(userMessage) {
+            const responses = {
+                'apa itu ekonomi digital': 'Ekonomi digital adalah sistem ekonomi yang berbasis pada teknologi digital dan internet. Ini mencakup berbagai aktivitas ekonomi seperti e-commerce, fintech, pembayaran digital, dan platform ekonomi berbasis teknologi. Ekonomi digital telah mengubah cara kita berbisnis, berinvestasi, dan mengelola keuangan.',
+                'bagaimana cara memulai investasi crypto': 'Untuk memulai investasi crypto: 1. Pelajari dasar-dasar blockchain dan cryptocurrency, 2. Pilih exchange yang terpercaya seperti Tokocrypto atau Indodax, 3. Mulai dengan jumlah kecil, 4. Diversifikasi portofolio, 5. Selalu lakukan riset sebelum investasi, 6. Gunakan wallet yang aman untuk menyimpan aset crypto Anda.',
+                'apa keuntungan fintech': 'Keuntungan fintech termasuk: akses keuangan yang lebih luas, proses yang lebih cepat dan efisien, biaya transaksi yang lebih rendah, inovasi produk keuangan, dan pengalaman pengguna yang lebih baik. Fintech juga mendorong inklusi keuangan dengan menjangkau masyarakat yang sebelumnya tidak terlayani oleh sistem perbankan tradisional.',
+                'rekomendasi belajar ekonomi digital untuk pemula': 'Untuk pemula, saya rekomendasikan: 1. Mulai dengan konsep dasar ekonomi digital, 2. Pelajari tentang fintech dan pembayaran digital, 3. Pahami investasi digital dan cryptocurrency, 4. Ikuti kursus online atau baca artikel terpercaya, 5. Bergabung dengan komunitas ekonomi digital untuk berdiskusi dan belajar dari pengalaman orang lain.',
+                'apa perbedaan saham dan crypto': 'Perbedaan utama: Saham mewakili kepemilikan dalam perusahaan tradisional, diatur oleh bursa saham, dengan jam perdagangan terbatas. Crypto adalah aset digital terdesentralisasi, diperdagangkan 24/7, dengan volatilitas tinggi. Saham lebih stabil, crypto menawarkan potensi return tinggi dengan risiko lebih besar.',
+                'bagaimana cara aman berinvestasi online': 'Tips investasi online aman: 1. Gunakan platform teregulasi, 2. Aktifkan 2FA, 3. Jangan bagikan data login, 4. Diversifikasi investasi, 5. Pelajari proyek sebelum investasi, 6. Waspada penipuan, 7. Gunakan wallet hardware untuk crypto, 8. Selalu update pengetahuan tentang keamanan digital.',
+                'apa itu blockchain dan bagaimana cara kerjanya': 'Blockchain adalah teknologi ledger terdistribusi yang mencatat transaksi dalam blok-blok yang saling terhubung. Cara kerjanya: 1. Transaksi diajukan, 2. Diverifikasi oleh node jaringan, 3. Ditambahkan ke blok, 4. Blok dienkripsi dan dihubungkan ke blok sebelumnya, 5. Terdistribusi ke semua node. Teknologi ini transparan, aman, dan tidak dapat diubah.',
+                'tips mengelola keuangan digital': 'Tips kelola keuangan digital: 1. Gunakan aplikasi budgeting, 2. Otomatiskan tabungan dan investasi, 3. Diversifikasi aset, 4. Monitor pengeluaran rutin, 5. Manfaatkan cashback dan rewards, 6. Lindungi data finansial, 7. Pelajari investasi digital, 8. Siapkan dana darurat digital.'
+            };
+            
+            const lowerMessage = userMessage.toLowerCase();
+            for (const [key, value] of Object.entries(responses)) {
+                if (lowerMessage.includes(key)) {
+                    return value;
+                }
+            }
+            
+            return 'Terima kasih atas pertanyaannya! Sebagai MentorDigi AI, saya siap membantu Anda memahami berbagai aspek ekonomi digital. Untuk informasi lebih detail tentang topik tertentu, silakan jelaskan pertanyaan Anda lebih spesifik atau gunakan pertanyaan cepat yang tersedia.';
+        }
+
+        // Fungsi untuk menambahkan pesan ke chat
+        function addMessage(message, isUser = false) {
+            const messagesContainer = document.getElementById('aiChatMessages');
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('ai-message');
+            messageElement.classList.add(isUser ? 'user' : 'bot');
+            messageElement.textContent = message;
+            messagesContainer.appendChild(messageElement);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // Fungsi untuk menampilkan/menyembunyikan indikator mengetik
+        function setTypingIndicator(show) {
+            const typingIndicator = document.getElementById('aiTyping');
+            if (show) {
+                typingIndicator.classList.add('active');
+            } else {
+                typingIndicator.classList.remove('active');
+            }
+        }
+
+        // Fungsi untuk memproses pesan pengguna
+        async function processUserMessage(message) {
+            // Tambahkan pesan pengguna ke chat
+            addMessage(message, true);
+            
+            // Tampilkan indikator mengetik
+            setTypingIndicator(true);
+            
+            try {
+                // Dapatkan respons dari ChatGPT
+                const response = await getChatGPTResponse(message);
+                
+                // Sembunyikan indikator mengetik
+                setTypingIndicator(false);
+                
+                // Tambahkan respons ke chat
+                addMessage(response);
+            } catch (error) {
+                // Sembunyikan indikator mengetik
+                setTypingIndicator(false);
+                
+                // Tambahkan pesan error
+                addMessage('Maaf, terjadi kesalahan saat menghubungi asisten AI. Silakan coba lagi nanti.');
+            }
+        }
+
+        // Inisialisasi asisten AI saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = function() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            };
+            
+            // Check on load
+            fadeInOnScroll();
+            
+            // Check on scroll
+            window.addEventListener('scroll', fadeInOnScroll);
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Navbar background on scroll
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.style.backgroundColor = 'rgba(10, 10, 10, 0.95)';
+                    navbar.style.padding = '0.5rem 0';
+                } else {
+                    navbar.style.backgroundColor = 'rgba(10, 10, 10, 0.95)';
+                    navbar.style.padding = '1rem 0';
+                }
+            });
+
+            // Material Modal
+            const materialModal = document.getElementById('materialModal');
+            if (materialModal) {
+                materialModal.addEventListener('show.bs.modal', function (event) {
+                    const button = event.relatedTarget;
+                    const materialId = button.getAttribute('data-material');
+                    const material = materialData[materialId];
+                    
+                    const modalTitle = materialModal.querySelector('.modal-title');
+                    const modalBody = materialModal.querySelector('.modal-body');
+                    
+                    modalTitle.textContent = material.title;
+                    modalBody.innerHTML = material.content;
+                });
+            }
+
+            // Contact Form Validation
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    
+                    if (!contactForm.checkValidity()) {
+                        contactForm.classList.add('was-validated');
+                        return;
+                    }
+                    
+                    // Show loading state
+                    const submitButton = document.getElementById('submitButton');
+                    const submitText = submitButton.querySelector('.submit-text');
+                    const spinner = submitButton.querySelector('.spinner-border');
+                    
+                    submitText.classList.add('d-none');
+                    spinner.classList.remove('d-none');
+                    submitButton.disabled = true;
+                    
+                    // Simulate form submission
+                    setTimeout(function() {
+                        // Hide loading state
+                        submitText.classList.remove('d-none');
+                        spinner.classList.add('d-none');
+                        submitButton.disabled = false;
+                        
+                        // Show success message
+                        const successToast = new bootstrap.Toast(document.getElementById('successToast'));
+                        successToast.show();
+                        
+                        // Reset form
+                        contactForm.reset();
+                        contactForm.classList.remove('was-validated');
+                    }, 2000);
+                });
+            }
+
+            // Search Functionality
+            const searchInput = document.getElementById('searchInput');
+            const searchButton = document.getElementById('searchButton');
+            
+            if (searchInput && searchButton) {
+                searchButton.addEventListener('click', performSearch);
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        performSearch();
+                    }
+                });
+                
+                function performSearch() {
+                    const searchTerm = searchInput.value.trim().toLowerCase();
+                    if (searchTerm) {
+                        alert(`Mencari: "${searchTerm}"\n\nFitur pencarian akan mengarahkan Anda ke hasil yang relevan dalam aplikasi lengkap.`);
+                    }
+                }
+            }
+
+            // Fitur Baru
+            // Interactive Quiz
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    quizOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Inisialisasi Asisten AI
+            const aiAssistantBtn = document.getElementById('aiAssistantBtn');
+            const aiAssistantChat = document.getElementById('aiAssistantChat');
+            const aiChatClose = document.getElementById('aiChatClose');
+            const aiChatInput = document.getElementById('aiChatInput');
+            const aiChatSend = document.getElementById('aiChatSend');
+            const aiQuickQuestions = document.querySelectorAll('.ai-quick-question');
+            
+            // Toggle chat window
+            aiAssistantBtn.addEventListener('click', function() {
+                aiAssistantChat.classList.toggle('active');
+                if (aiAssistantChat.classList.contains('active')) {
+                    aiChatInput.focus();
+                }
+            });
+            
+            // Tutup chat window
+            aiChatClose.addEventListener('click', function() {
+                aiAssistantChat.classList.remove('active');
+            });
+            
+            // Kirim pesan dengan tombol enter
+            aiChatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            // Kirim pesan dengan tombol send
+            aiChatSend.addEventListener('click', sendMessage);
+            
+            // Quick questions
+            aiQuickQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const questionText = this.getAttribute('data-question');
+                    processUserMessage(questionText);
+                });
+            });
+            
+            // Fungsi untuk mengirim pesan
+            function sendMessage() {
+                const message = aiChatInput.value.trim();
+                if (message) {
+                    processUserMessage(message);
+                    aiChatInput.value = '';
+                }
+            }
+            
+            // Resource Download
+            const downloadButtons = document.querySelectorAll('.resource-item .btn');
+            downloadButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const resourceName = this.closest('.resource-item').querySelector('h6').textContent;
+                    alert(`Terima kasih! "${resourceName}" akan segera diunduh.`);
+                });
+            });
+        });
+        
+        // Quiz Function
+        function checkAnswer() {
+            const selectedOption = document.querySelector('.quiz-option.selected');
+            const resultDiv = document.getElementById('quizResult');
+            
+            if (!selectedOption) {
+                alert('Pilih jawaban terlebih dahulu!');
+                return;
+            }
+            
+            const isCorrect = selectedOption.getAttribute('data-correct') === 'true';
+            
+            if (isCorrect) {
+                resultDiv.innerHTML = '<i class="fas fa-check-circle text-success me-2"></i> Jawaban Anda benar! AI memang berperan penting dalam menganalisis data besar untuk pengambilan keputusan.';
+                resultDiv.style.display = 'block';
+            } else {
+                resultDiv.innerHTML = '<i class="fas fa-times-circle text-danger me-2"></i> Jawaban belum tepat. Coba lagi!';
+                resultDiv.style.display = 'block';
+            }
+        }
+        
+        // Investment Calculator
+        function calculateInvestment() {
+            const initial = parseFloat(document.getElementById('initialInvestment').value);
+            const monthly = parseFloat(document.getElementById('monthlyInvestment').value);
+            const years = parseFloat(document.getElementById('investmentPeriod').value);
+            const returnRate = parseFloat(document.getElementById('annualReturn').value) / 100;
+            
+            let futureValue = initial;
+            for (let i = 0; i < years; i++) {
+                futureValue = (futureValue + monthly * 12) * (1 + returnRate);
+            }
+            
+            const totalInvested = initial + (monthly * 12 * years);
+            const profit = futureValue - totalInvested;
+            
+            const resultDiv = document.getElementById('investmentResult');
+            resultDiv.innerHTML = `
+                <h5>Hasil Perhitungan:</h5>
+                <p>Total Investasi: Rp ${totalInvested.toLocaleString('id-ID')}</p>
+                <p>Nilai Akhir: Rp ${futureValue.toLocaleString('id-ID')}</p>
+                <p>Keuntungan: Rp ${profit.toLocaleString('id-ID')}</p>
+            `;
+            resultDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
